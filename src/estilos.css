@@ -1,0 +1,162 @@
+:root {
+  --fondo: #eef2f5;
+  --panel: #ffffff;
+  --borde: #c8d1db;
+  --texto: #1a2633;
+  --muro: #1f2933;
+  --pasillo: #f8fbff;
+  --jugador: #1d4ed8;
+  --npc: #dc2626;
+  --objetivo: #16a34a;
+  --ruta: #ef4444;
+  --debug: #9333ea;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Fira Sans', 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f1f6fb, #e7edf4);
+  color: var(--texto);
+}
+
+#app {
+  display: grid;
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+  grid-template-rows: auto 1fr 42vh;
+}
+
+.cabecera-configuracion {
+  display: grid;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.rejilla-controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.fila-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fila-control input {
+  width: 90px;
+}
+
+.fila-control--rango input {
+  width: 140px;
+}
+
+.barra-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e293b;
+}
+
+.panel-mapa {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 320px;
+}
+
+.canvas-mundo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+.panel-inferior {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.panel-pddl,
+.panel-logs {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 0;
+}
+
+.panel-pddl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.panel-pddl__bloque {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-pddl__bloque h3,
+.panel-logs__cabecera {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.panel-pddl__texto,
+.panel-logs__texto {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: #fbfdff;
+}
+
+.panel-logs {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1000px) {
+  #app {
+    grid-template-rows: auto 45vh 55vh;
+  }
+
+  .panel-inferior {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-pddl {
+    grid-template-columns: 1fr;
+  }
+}
